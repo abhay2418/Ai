@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhay Rajak — The Transit Log &amp; Editorial Dossier</title>
+    <meta
+      name="description"
+      content="Abhay Rajak — Data Science & AI Dual Student at DHBW Mosbach and SAF-HOLLAND. From Purulia, West Bengal to applied AI and European hackathons in Germany."
+    />
+    <meta name="author" content="Abhay Rajak" />
+    <meta property="og:title" content="Abhay Rajak — The Transit Log & Editorial Dossier" />
+    <meta
+      property="og:description"
+      content="Data Science & AI Dual Student in Germany. Best Student Jena '26, Top-5 Finalist EDTH Paris, Best Use of AI Tools Karlsruhe."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme and language flash before hydration -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('ar-theme');
+          var theme = savedTheme === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          var savedLang = localStorage.getItem('ar-lang');
+          if (savedLang === 'de' || savedLang === 'en') {
+            document.documentElement.lang = savedLang;
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
