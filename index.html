@@ -1,43 +1,43 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhay Rajak — The Transit Log &amp; Editorial Dossier</title>
+    <title>Abhay Rajak — Applied AI, Data Science &amp; Transit Storyline</title>
     <meta
       name="description"
       content="Abhay Rajak — Data Science & AI Dual Student at DHBW Mosbach and SAF-HOLLAND. From Purulia, West Bengal to applied AI and European hackathons in Germany."
     />
     <meta name="author" content="Abhay Rajak" />
-    <meta property="og:title" content="Abhay Rajak — The Transit Log & Editorial Dossier" />
+    <meta property="og:title" content="Abhay Rajak — Applied AI & Interactive Transit Storyline" />
     <meta
       property="og:description"
-      content="Data Science & AI Dual Student in Germany. Best Student Jena '26, Top-5 Finalist EDTH Paris, Best Use of AI Tools Karlsruhe."
+      content="Data Science & AI Dual Student in Germany. Best Student Jena '26, Best Use of ElevenLabs Karlsruhe, Top-5 Finalist EDTH Paris."
     />
     <meta property="og:type" content="website" />
 
-    <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, IBM Plex Mono -->
+    <!-- Google Fonts: Plus Jakarta Sans (Apple-grade bold display + UI), Instrument Serif (editorial italic), IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Prevent theme and language flash before hydration -->
+    <!-- Prevent theme and language flash before hydration (Cinematic Dark default) -->
     <script>
       (function () {
         try {
-          var savedTheme = localStorage.getItem('ar-theme');
-          var theme = savedTheme === 'dark' ? 'dark' : 'light';
+          var savedTheme = localStorage.getItem('ar-theme-v3');
+          var theme = savedTheme === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
           var savedLang = localStorage.getItem('ar-lang');
           if (savedLang === 'de' || savedLang === 'en') {
             document.documentElement.lang = savedLang;
           }
         } catch (e) {
-          document.documentElement.dataset.theme = 'light';
+          document.documentElement.dataset.theme = 'dark';
         }
       })();
     </script>

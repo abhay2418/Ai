@@ -1,66 +1,81 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SWISS EDITORIAL & EUROPEAN TRANSIT DESIGN SYSTEM
-   Editorial Light (Default) + Matte Architectural Dark (Toggleable)
+   BOLD DUOTONE TITANIUM-COBALT DESIGN SYSTEM
+   Midnight Obsidian Dark (Default) + Crisp Architectural Light (Toggleable)
+   Unified tonal shades of Obsidian Slate + Cobalt Steel — zero rainbow clutter
    ========================================================================== */
 
 :root,
-[data-theme='light'] {
-  --bg-primary: #F5F3EE;
-  --bg-surface: #ECE9E1;
-  --bg-ink-bar: #141413;
-  --text-primary: #141413;
-  --text-secondary: #595751;
-  --text-muted: #85827A;
-  --border-hairline: #D9D5CB;
-  --accent-red: #D62828;
-  --status-live: #236B49;
-
-  /* Split-flap tile micro-tokens derived strictly from ink-bar palette */
-  --flap-tile-bg: #1B1B19;
-  --flap-tile-border: #2B2A27;
-  --flap-tile-text: #F5F3EE;
-  --flap-tile-muted: #9B978E;
-  --flap-divider: rgba(0, 0, 0, 0.55);
-
-  color-scheme: light;
-}
-
 [data-theme='dark'] {
-  --bg-primary: #121211;
-  --bg-surface: #1B1B19;
-  --bg-ink-bar: #0B0B0A;
-  --text-primary: #F2F0EB;
-  --text-secondary: #A19E96;
-  --text-muted: #6E6B64;
-  --border-hairline: #292825;
-  --accent-red: #E53E3E;
-  --status-live: #38A169;
+  --bg-primary: #06080C;
+  --bg-elevated: #0D1119;
+  --bg-surface: rgba(16, 21, 32, 0.78);
+  --bg-surface-solid: #111622;
+  --bg-ink-bar: #0A0D14;
+  --text-primary: #F5F7FB;
+  --text-secondary: #9BA5BA;
+  --text-muted: #646E84;
+  --border-hairline: rgba(148, 175, 224, 0.12);
+  --border-strong: rgba(148, 175, 224, 0.24);
 
-  --flap-tile-bg: #161614;
-  --flap-tile-border: #262522;
-  --flap-tile-text: #F2F0EB;
-  --flap-tile-muted: #8A867D;
-  --flap-divider: rgba(0, 0, 0, 0.7);
+  /* Cohesive Bold Duotone Cobalt-Steel Shade Scale */
+  --tone-1: #93C5FD; /* Crisp Ice Blue */
+  --tone-2: #60A5FA; /* Bright Steel Blue */
+  --tone-3: #3B82F6; /* Signature Bold Cobalt */
+  --tone-4: #2563EB; /* Deep Electric Cobalt */
+  --accent-main: #3B82F6;
+  --accent-soft: #60A5FA;
+
+  /* Solari Strip Micro-Tokens */
+  --flap-tile-bg: #101521;
+  --flap-tile-border: rgba(148, 175, 224, 0.14);
+  --flap-tile-text: #F5F7FB;
+  --flap-tile-muted: #7C879E;
+
+  --grid-hairline: rgba(148, 175, 224, 0.045);
+  --hero-watermark: rgba(255, 255, 255, 0.04);
+  --card-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.8);
 
   color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg-primary: #EFECE4;
+  --bg-elevated: #F8F6F0;
+  --bg-surface: rgba(248, 246, 240, 0.86);
+  --bg-surface-solid: #F7F4EC;
+  --bg-ink-bar: #23201C;
+  --text-primary: #22201C;
+  --text-secondary: #57524A;
+  --text-muted: #827B70;
+  --border-hairline: rgba(44, 38, 30, 0.11);
+  --border-strong: rgba(44, 38, 30, 0.22);
+
+  /* Refined Deep Slate-Cobalt Ink Shades Paired with Warm Beige Paper */
+  --tone-1: #476FA8;
+  --tone-2: #2F5894;
+  --tone-3: #1E437A;
+  --tone-4: #163360;
+  --accent-main: #234B87;
+  --accent-soft: #3460A3;
+
+  --flap-tile-bg: #2A2621;
+  --flap-tile-border: rgba(248, 246, 240, 0.14);
+  --flap-tile-text: #F7F4EC;
+  --flap-tile-muted: #A9A296;
+
+  --grid-hairline: rgba(44, 38, 30, 0.05);
+  --hero-watermark: rgba(44, 38, 30, 0.05);
+  --card-shadow: 0 18px 44px -18px rgba(42, 34, 24, 0.14);
+
+  color-scheme: light;
 }
 
 @theme inline {
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-surface: var(--bg-surface);
-  --color-bg-ink-bar: var(--bg-ink-bar);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-border-hairline: var(--border-hairline);
-  --color-accent-red: var(--accent-red);
-  --color-status-live: var(--status-live);
 }
 
 @layer base {
@@ -85,25 +100,24 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    line-height: 1.65;
-    transition: background-color 180ms ease, color 180ms ease;
+    line-height: 1.6;
+    transition: background-color 240ms ease, color 240ms ease;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--accent-red);
-    color: #F5F3EE;
+    background-color: var(--accent-main);
+    color: #ffffff;
   }
 
-  /* Accessible Swiss focus ring — crisp 1px offset, zero glow */
   :focus-visible {
-    outline: 1.5px solid var(--accent-red);
+    outline: 2px solid var(--accent-main);
     outline-offset: 3px;
   }
 }
 
 /* ==========================================================================
-   SWISS TYPOGRAPHY & ARCHITECTURAL UTILITIES
+   ARCHITECTURAL UTILITIES
    ========================================================================== */
 
 .font-editorial {
@@ -115,79 +129,126 @@
   font-variant-numeric: tabular-nums;
 }
 
-.container-dossier {
+.container-stage {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1260px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 @media (min-width: 768px) {
-  .container-dossier {
-    padding-left: 48px;
-    padding-right: 48px;
+  .container-stage {
+    padding-left: 40px;
+    padding-right: 40px;
   }
 }
 
-/* Editorial hairlines */
-.hairline-t {
-  border-top: 1px solid var(--border-hairline);
-}
-
-.hairline-b {
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.hairline-all {
+/* Bold Architectural Frosted Studio Card */
+.studio-card {
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--card-shadow);
 }
 
-/* Subtle mechanical split-flap tile hinge */
-.split-flap-cell {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--flap-tile-bg);
-  color: var(--flap-tile-text);
-  border: 1px solid var(--flap-tile-border);
-  perspective: 320px;
-  transform-style: preserve-3d;
+/* Monotone Cobalt-Obsidian Studio Atmosphere */
+.studio-atmosphere {
+  background:
+    radial-gradient(65% 50% at 18% 10%, rgba(59, 130, 246, 0.16), transparent 65%),
+    radial-gradient(50% 45% at 84% 28%, rgba(37, 99, 235, 0.13), transparent 68%),
+    radial-gradient(45% 40% at 50% 95%, rgba(147, 197, 253, 0.08), transparent 70%);
 }
 
-.split-flap-cell::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background-color: var(--flap-divider);
-  pointer-events: none;
-  z-index: 2;
+[data-theme='light'] .studio-atmosphere {
+  background:
+    radial-gradient(62% 52% at 16% 12%, rgba(214, 192, 152, 0.32), transparent 65%),
+    radial-gradient(52% 48% at 86% 24%, rgba(35, 75, 135, 0.09), transparent 68%),
+    radial-gradient(50% 42% at 50% 94%, rgba(196, 178, 146, 0.22), transparent 70%);
 }
 
-/* Gentle pulse exclusively for the evergreen "In Transit" signal node */
-@keyframes transit-pulse {
+.precision-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Bold Duotone Luminous Text Gradient (Silver-White -> Steel Cobalt) */
+.text-luminous {
+  background: linear-gradient(135deg, var(--text-primary) 15%, var(--tone-2) 60%, var(--tone-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes live-pulse {
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.42;
-    transform: scale(0.86);
+    opacity: 0.4;
+    transform: scale(0.84);
   }
 }
 
-.animate-transit-pulse {
-  animation: transit-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-live-pulse {
+  animation: live-pulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Precision Range Slider */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-main);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.5);
+  cursor: ew-resize;
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-main);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.5);
+  cursor: ew-resize;
+}
+
+/* Real DaVinci Resolve CSS Color Grading Filters */
+.lut-log {
+  filter: saturate(0.38) contrast(0.76) brightness(1.06);
+}
+
+.lut-rec709 {
+  filter: saturate(1.02) contrast(1.04) brightness(1.0);
+}
+
+.lut-cinema {
+  filter: saturate(1.18) contrast(1.14) brightness(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-transit-pulse {
+  .animate-live-pulse {
     animation: none;
   }
 }

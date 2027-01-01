@@ -8,14 +8,11 @@ export interface ExternalLinkItem {
 
 /**
  * Single source of truth for all external links, contact info, and toggles.
- * Flip any link's `enabled` flag to `false` to hide it cleanly across the site.
  */
 export const siteConfig = {
   name: 'Abhay Rajak',
   dossierCode: 'AR-26',
   email: 'rajakabhay918@gmail.com',
-  baseCoordinates: '49.35° N, 9.14° E',
-  railCoordsShort: '49.35° N · DE',
   links: {
     linkedin: {
       label: 'LinkedIn',
@@ -28,15 +25,15 @@ export const siteConfig = {
       enabled: true,
     },
     youtube: {
-      label: 'MatheFoxOfficial',
-      url: 'https://youtube.com/@MatheFoxOfficial',
-      enabled: true,
+      label: 'MatheFox',
+      url: 'https://youtube.com/@mathefoxx',
+      enabled: false,
     },
     cv: {
       label: 'CV (PDF)',
       labelDe: 'Lebenslauf (PDF)',
       url: '/Abhay_Rajak_CV.pdf',
-      enabled: true, // PDF staged in /public/Abhay_Rajak_CV.pdf — flip to false to hide
+      enabled: true,
     },
     safHolland: {
       label: 'SAF-HOLLAND',
@@ -46,6 +43,11 @@ export const siteConfig = {
     studyHub: {
       label: 'DHBW Study Hub',
       url: 'https://dhbw-study-hub.vercel.app',
+      enabled: true,
+    },
+    voiceToMap: {
+      label: 'Voice-to-Map',
+      url: 'https://edth-freeteam.onrender.com',
       enabled: true,
     },
   } satisfies Record<string, ExternalLinkItem>,

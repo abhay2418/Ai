@@ -1,20 +1,22 @@
 import type { SiteLinkKey } from '../config/siteConfig';
+import type { MediaId } from '../data/media';
 
 export type Language = 'en' | 'de';
 
-export type ArtifactVariant =
-  | 'prep-timeline'
-  | 'jena-citation'
-  | 'application-funnel'
-  | 'sprint-stubs';
+export type DuotoneShade = 's1' | 's2' | 's3' | 's4';
 
-export interface SplitFlapStop {
+export type ProofCategory = 'all' | 'systems' | 'track' | 'education';
+
+export interface HeroDeckCard {
   id: string;
-  routeCode: string;
+  mediaId: MediaId;
+  stopCode: string;
   station: string;
   status: string;
-  pillLabel: string;
-  targetId: string;
+  shade: DuotoneShade;
+  badge: string;
+  caption: string;
+  chapterIndex: number;
 }
 
 export interface MarginNote {
@@ -22,17 +24,46 @@ export interface MarginNote {
   text: string;
 }
 
-export interface ChapterContent {
+export interface ChapterSignal {
+  metric: string;
+  label: string;
+}
+
+export interface StoryChapter {
   id: string;
   stopNumber: string;
+  shortCode: string;
   routeCode: string;
   locationLabel: string;
-  coordinates: string;
   timeframe: string;
+  shade: DuotoneShade;
+  badge: string;
   heading: string;
+  takeaway: string;
+  signals: ChapterSignal[];
+  photos: {
+    mediaId: MediaId;
+    tag: string;
+    stepNote: string;
+  }[];
   paragraphs: string[];
-  artifactVariant: ArtifactVariant;
   marginNotes: MarginNote[];
+  funnelSteps?: { count: string; label: string; percent: number; highlight?: boolean }[];
+  prepTracks?: { label: string; status: string; percent: number; accent?: boolean }[];
+}
+
+export interface ShowcaseSlide {
+  id: string;
+  variant: 'voice-to-map' | 'tether' | 'study-hub' | 'saf-holland';
+  tag: string;
+  title: string;
+  award: string;
+  summary: string;
+  shade: DuotoneShade;
+  stack: string[];
+  photos: { mediaId: MediaId; label: string }[];
+  linkKey?: SiteLinkKey;
+  linkLabel?: string;
 }
 
 export interface ProofRowItem {
@@ -40,6 +71,7 @@ export interface ProofRowItem {
   year: string;
   title: string;
   type: string;
+  category: Exclude<ProofCategory, 'all'>;
   outcome: string;
   summary: string;
   roleNote?: string;
@@ -48,123 +80,76 @@ export interface ProofRowItem {
   linkLabel?: string;
 }
 
-export interface RouteNodeItem {
-  code: string;
-  city: string;
-  note: string;
-  active?: boolean;
-}
-
-export interface ArtifactCopy {
-  prepTimeline: {
-    header: string;
-    subtitle: string;
-    trackParallelLabel: string;
-    milestones: {
-      date: string;
-      title: string;
-      detail: string;
-      highlight?: boolean;
-    }[];
-  };
-  jenaCitation: {
-    classification: string;
-    institution: string;
-    awardTitle: string;
-    dateStamp: string;
-    subtitle: string;
-    meta: { label: string; value: string }[];
-  };
-  applicationFunnel: {
-    header: string;
-    subtitle: string;
-    steps: {
-      count: string;
-      label: string;
-      detail: string;
-      percent: number;
-      highlight?: boolean;
-    }[];
-    shippedLabel: string;
-    shippedTitle: string;
-    shippedMeta: string;
-  };
-  sprintStubs: {
-    header: string;
-    stubs: {
-      routeHeader: string;
-      event: string;
-      projectLabel: string;
-      project: string;
-      techNote: string;
-      badge: string;
-    }[];
-  };
+export interface DossierQueryItem {
+  id: string;
+  chip: string;
+  keywords: string[];
+  tag: string;
+  headline: string;
+  answer: string;
+  metric: string;
+  targetId?: string;
+  linkKey?: SiteLinkKey;
+  linkLabel?: string;
 }
 
 export interface SiteContent {
   meta: {
     pageTitle: string;
-    dossierHeader: string;
   };
   nav: {
-    route: string;
-    proof: string;
-    craft: string;
-    next: string;
+    story: string;
+    projects: string;
+    gallery: string;
+    lab: string;
     contact: string;
+    menuLabel: string;
     toggleThemeLight: string;
     toggleThemeDark: string;
     skipToContent: string;
   };
   hero: {
-    headline: string;
+    statusPill: string;
+    headlineStart: string;
+    headlineAccent: string;
+    headlineEnd: string;
     intro: string;
-    keyFacts: {
-      label: string;
+    primaryCta: string;
+    secondaryCta: string;
+    deckHint: string;
+    nextCardLabel: string;
+    openChapterLabel: string;
+    kpis: {
       value: string;
+      label: string;
+      shade: DuotoneShade;
       linkKey?: SiteLinkKey;
     }[];
-    board: {
-      colRoute: string;
-      colStation: string;
-      colStatus: string;
-      advanceHint: string;
-      jumpHint: string;
-      stops: SplitFlapStop[];
-    };
-    identityCard: {
-      header: string;
-      statusLabel: string;
-      schematicCaption: string;
-      nodes: RouteNodeItem[];
-      nextNodeLabel: string;
-      metadata: {
-        label: string;
-        value: string;
-      }[];
-      footerCode: string;
-    };
+    deckCards: HeroDeckCard[];
   };
-  transitLog: {
-    sectionLabel: string;
-    sectionTitle: string;
-    sectionLead: string;
-    spineLabel: string;
-    marginPrefix: string;
-    chapters: ChapterContent[];
-    artifacts: ArtifactCopy;
+  storyline: {
+    eyebrow: string;
+    title: string;
+    scrollHint: string;
+    openNoteLabel: string;
+    closeNoteLabel: string;
+    enlargeLabel: string;
+    chapters: StoryChapter[];
   };
-  proofIndex: {
-    sectionLabel: string;
-    sectionTitle: string;
-    sectionLead: string;
+  showcase: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    pauseLabel: string;
+    playLabel: string;
+    slides: ShowcaseSlide[];
+    ledgerTitle: string;
+    filters: { id: ProofCategory; label: string }[];
     columns: {
       year: string;
       title: string;
       type: string;
       outcome: string;
-      expand: string;
     };
     summaryLabel: string;
     stackLabel: string;
@@ -172,31 +157,54 @@ export interface SiteContent {
     openLinkLabel: string;
     rows: ProofRowItem[];
   };
-  offDuty: {
-    sectionLabel: string;
-    sectionTitle: string;
-    sectionLead: string;
+  gallery: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    filters: { id: 'all' | 'hackathons' | 'jena' | 'industry' | 'paris'; label: string }[];
+  };
+  lab: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
     matheFox: {
       tag: string;
       title: string;
-      body: string;
-      footerMeta: string;
+      caption: string;
+      attribution: string;
+      tabAnalytics: string;
+      tabGraph: string;
+      analyticsMetric: string;
+      modes: {
+        id: 'analysis' | 'vektoren' | 'stochastik';
+        num: string;
+        label: string;
+        formula: string;
+      }[];
       cta: string;
     };
     editing: {
       tag: string;
       title: string;
-      body: string;
-      timelineHeader: string;
-      tracks: {
-        code: string;
+      caption: string;
+      playLabel: string;
+      pauseLabel: string;
+      gradeModes: {
+        id: 'log' | 'rec709' | 'cinema';
         label: string;
+        note: string;
+      }[];
+      clips: {
+        label: string;
+        start: number;
+        end: number;
       }[];
       footerMeta: string;
     };
   };
   nextStop: {
     stationTag: string;
+    localTimeLabel: string;
     headline: string;
     body: string;
     contactLabel: string;
@@ -204,6 +212,16 @@ export interface SiteContent {
     copiedEmail: string;
     sendEmail: string;
     linksLabel: string;
+  };
+  dossierQuery: {
+    fabLabel: string;
+    header: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    emptyState: string;
+    jumpLabel: string;
+    closeLabel: string;
+    items: DossierQueryItem[];
   };
   footer: {
     location: string;
